@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rewards - ShopEasy{% endblock %}
+
+{% block menu %}
+    <a href="/products">Home</a>
+    <a href="/cart">Panier</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block content %}
+    <div class="rewards-header">
+        <h1>Programme de Récompenses</h1>
+        <p>Gagnez des points à chaque achat et échangez-les contre des récompenses exclusives!</p>
+        
+        <div class="points-display">
+            <h2>{{ user_points }}</h2>
+            <p>Points disponibles</p>
+        </div>
+
+        {% if session.flash_message %}
+            <div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                {{ session.flash_message }}
+            </div>
+             {% do session.remove('flash_message') %}
+        {% endif %}
+        {% if session.flash_error %}
+            <div style="background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                {{ session.flash_error }}
+            </div>
+             {% do session.remove('flash_error') %}
+        {% endif %}
+    </div>
+
+    <h2 style="color: white; margin-bottom: 20px; font-size: 28px;">Récompenses disponibles</h2>
+    
+    <div class="rewards-list">
+        {% for reward in rewards %}
+        <div class="reward-item">
+            <h3>{{ reward.name }}</h3>
+            <p>{{ reward.description }}</p>
+            <div class="reward-cost">{{ reward.pointsRequired }} points</div>
+            
+            <form action="/rewards/redeem" method="POST">
+                <input type="hidden" name="reward_id" value="{{ reward.id }}">
+                {% if user_points >= reward.pointsRequired %}
+                    <button type="submit" class="redeem-btn" onclick="changeButtonColor(this)">Échanger</button>
+                {% else %}
+                    <button type="button" class="redeem-btn" disabled>Pas assez de points</button>
+                {% endif %}
+            </form>
+        </div>
+        {% else %}
+        <p style="color: white;">Aucune récompense disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login - ShopEasy{% endblock %}
+
+{% block menu %}
+    {# Menu shows only logo when not logged in #}
+{% endblock %}
+
+{% block content %}
+    <div class="login-container">
+        <div class="form-container">
+            <!-- Login Form -->
+            <div id="loginForm" class="form active">
+                <div class="welcome-text">
+                    <h1>Welcome Back!</h1>
+                    <p>Please login to your account</p>
+                </div>
+                <form action="login" method="POST">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="submit-btn" name="login">Login</button>
+                </form>
+                <div class="toggle-text">
+                    Don't have an account? <a class="toggle-link" onclick="toggleForms()">Sign Up</a>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signupForm" class="form">
+                <div class="welcome-text">
+                    <h1>Create Account</h1>
+                    <p>Sign up to get started</p>
+                </div>
+                <form action="register" method="POST" onsubmit="return validatePasswords()">
+                    <div class="form-group">
+                        <label for="signupName">Name</label>
+                        <input type="text" id="signupName" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" name="password" required placeholder="Create a password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirm_password" required placeholder="Confirm your password">
+                        <div class="error-message" id="passwordError">Passwords do not match!</div>
+                    </div>
+                    <button type="submit" class="submit-btn" name="sign_up">Sign Up</button>
+                </form>
+                <div class="toggle-text">
+                    Already have an account? <a class="toggle-link" onclick="toggleForms()">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

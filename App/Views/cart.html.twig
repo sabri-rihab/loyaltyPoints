@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier - ShopEasy{% endblock %}
+
+{% block menu %}
+    <a href="/products">Home</a>
+    <a href="/rewards">Rewards</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block content %}
+    <div class="rewards-header">
+        <h1>Mon Panier</h1>
+        <p>Vérifiez vos articles avant de confirmer votre achat</p>
+    </div>
+
+    {% if cart_items is empty %}
+        <div class="empty-cart">
+            <p>Votre panier est vide</p>
+            <a href="/products">Continuer mes achats</a>
+        </div>
+    {% else %}
+        <div class="cart-container">
+            <div class="cart-items">
+                {% for item in cart_items %}
+                    <div class="cart-item">
+                        <!-- Remove icon div since we don't have icon in cart data -->
+                        <div class="cart-item-details">
+                            <h3 class="product-name">{{ item.name }}</h3>
+                            <!-- Remove description since we don't have it in cart data -->
+                            <form method="POST" action="/shop/update" style="margin-top: 10px;">
+                                <input type="hidden" name="product_id" value="{{ item.id }}">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width: 60px;">
+                                <button type="submit">Update</button>
+                            </form>
+                            <form method="POST" action="/shop/remove">
+                                <input type="hidden" name="product_id" value="{{ item.id }}">
+                                <button type="submit" style="background: #ff4444; margin-top: 5px;">Remove</button>
+                            </form>
+                        </div>
+                        <div class="cart-item-price">
+                            <div class="product-price">{{ (item.price * item.quantity)|number_format(2) }}€</div>
+                            <p style="font-size: 14px; color: #666;">
+                                +{{ ((item.price * item.quantity) / 10)|round(0, 'floor') }} points
+                            </p>
+                            <p style="font-size: 12px; color: #888;">
+                                {{ item.quantity }} x {{ item.price|number_format(2) }}€
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h2 style="color: #333; margin-bottom: 20px; font-size: 24px;">Récapitulatif</h2>
+                
+                <div class="summary-row">
+                    <span>Sous-total:</span>
+                    <span class="summary-value">{{ cart_total|number_format(2) }}€</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Livraison:</span>
+                    <span class="summary-value">Gratuite</span>
+                </div>
+                
+                <hr style="border: none; border-top: 2px solid #f0f0f0; margin: 15px 0;">
+                
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span class="summary-value">{{ cart_total|number_format(2) }}€</span>
+                </div>
+                
+                <div class="points-earned">
+                    <span>Points gagnés:</span>
+                    <span class="points-value">+{{ loyalty_points }} points</span>
+                </div>
+                
+                <a href="/shop/checkout" class="submit-btn confirm-btn">
+                    Confirmer l'achat
+                </a>
+                
+                <a href="/products" style="display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; font-size: 14px;">
+                    Continuer mes achats
+                </a>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

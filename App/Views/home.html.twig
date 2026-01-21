@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home - ShopEasy{% endblock %}
+
+{% block menu %}
+    <a href="/cart">Panier</a>
+    <a href="/rewards">Rewards</a>
+    <a href="/history">Historique</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block content %}
+    <h1 style="color: white; text-align: center; margin-bottom: 30px; font-size: 36px;">Nos Produits</h1>
+    
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-icon">{{ product.icon }}</div>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-description">{{ product.description }}</p>
+            <div class="product-price">{{ product.price }}€</div>
+            <form method="POST" action="/shop/add">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="number" name="quantity" value="1" min="1">
+                <button type="submit" class="add-to-cart-btn" onclick="changeButtonColor(this)">Ajouter au panier</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Additional functionality for add to cart buttons
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+            console.log('Added to cart:', productName);
+        });
+    });
+</script>
+{% endblock %}

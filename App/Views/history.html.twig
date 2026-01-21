@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Historique des points - ShopEasy{% endblock %}
+
+{% block menu %}
+    <a href="/products">Home</a>
+    <a href="/cart">Panier</a>
+    <a href="/rewards">Récompenses</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block content %}
+    <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+        <h1 style="color: #ff6b6b; margin-bottom: 20px;">Historique des Transactions</h1>
+        
+        <div class="points-display">
+            <h2>{{ user.loyalty_points }}</h2>
+            <p>Solde actuel</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background-color: #f8f9fa;">
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Date</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Description</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Type</th>
+                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #dee2e6;">Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 12px;">{{ transaction.createdAt }}</td>
+                    <td style="padding: 12px;">{{ transaction.description }}</td>
+                    <td style="padding: 12px;">
+                        {% if transaction.type == 'earned' %}
+                            <span style="color: green; font-weight: bold;">Gagné</span>
+                        {% elseif transaction.type == 'redeemed' %}
+                            <span style="color: red; font-weight: bold;">Dépensé</span>
+                        {% else %}
+                            {{ transaction.type }}
+                        {% endif %}
+                    </td>
+                    <td style="padding: 12px; text-align: right; font-weight: bold; color: {{ transaction.amount > 0 ? 'green' : 'red' }};">
+                        {{ transaction.amount > 0 ? '+' : '' }}{{ transaction.amount }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="padding: 20px; text-align: center;">Aucune transaction trouvée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

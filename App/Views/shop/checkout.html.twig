@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement - ShopEasy{% endblock %}
+
+{% block menu %}
+    <a href="/products">Retour</a>
+    <a href="/logout">Logout</a>
+{% endblock %}
+
+{% block content %}
+<div class="checkout-container" style="max-width: 800px; margin: 0 auto;">
+    <h1 style="color: white; text-align: center; margin-bottom: 30px;">Finaliser la commande</h1>
+    
+    <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+        
+        {% if checkout_error %}
+            <div style="background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                {{ checkout_error }}
+            </div>
+        {% endif %}
+
+        <div class="order-summary" style="margin-bottom: 30px; border-bottom: 2px solid #f0f0f0; padding-bottom: 20px;">
+            <h2 style="color: #333; margin-bottom: 15px;">Résumé de la commande</h2>
+            
+            {% for item in cart_items %}
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #666;">
+                <span>{{ item.name }} x {{ item.quantity }}</span>
+                <span>{{ item.price * item.quantity }}€</span>
+            </div>
+            {% endfor %}
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 20px; font-weight: bold; font-size: 1.2em;">
+                <span>Total à payer</span>
+                <span style="color: #ff6b6b;">{{ cart_total }}€</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 10px; color: #ff8c42;">
+                <span>Points à gagner</span>
+                <span>+{{ loyalty_points }} pts</span>
+            </div>
+        </div>
+
+        <form action="/shop/process-checkout" method="POST">
+            <h2 style="color: #333; margin-bottom: 20px;">Informations de paiement</h2>
+            
+            <div class="form-group">
+                <label>Nom sur la carte</label>
+                <input type="text" name="card_name" required placeholder="John Doe">
+            </div>
+            
+            <div class="form-group">
+                <label>Numéro de carte</label>
+                <input type="text" name="card_number" required placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Date d'expiration</label>
+                    <input type="text" name="card_expiry" required placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" name="card_cvv" required placeholder="123" maxlength="3">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                Payer {{ cart_total }}€
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
